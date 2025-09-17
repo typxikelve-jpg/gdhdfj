@@ -1,0 +1,351 @@
+import logging
+import asyncio
+from datetime import datetime, timedelta
+import pytz
+from aiogram import Bot, Dispatcher, types
+from aiogram.types import ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton
+from aiogram.filters import Command
+from aiogram.utils.keyboard import InlineKeyboardBuilder
+from aiogram import F
+
+# -------------------------------
+# Настройки
+# -------------------------------
+API_TOKEN = "8370797958:AAE5eXZOq66IhaK3D9Y5tU9ad-2AQQPuf3s"
+ADMIN_ID = 7721203223
+
+logging.basicConfig(level=logging.INFO)
+bot = Bot(token=API_TOKEN)
+dp = Dispatcher()
+
+# -------------------------------
+# Каталог товаров
+# -------------------------------
+catalog = [ 
+    {
+        "name": "Поды",
+        "items": [
+            {"name": "BRUSKO MICOIL", "price": 500},
+            {"name": "CHARON BABY mystery box", "price": 1000},
+            {"name": "XROS 5", "price": 2300, "options": ["Белый", "Чёрный"]},
+            {"name": "XROS 5 MINI", "price": 2000, "options": ["Flowing Blue", "Black 2", "Розовый", "Flowing pink"]},
+            {"name": "PASITO 2 NEW COLOURS", "price": 2700, "options": ["Marble", "Pink cyan"]},
+        ]
+    },
+    {
+        "name": "Испарители / АКБ",
+        "items": [
+            {"name": "Испаритель b0.3 AEGIS 30-38w", "price": 300},
+            {"name": "Картриджи XROS 0.6 Ом 3 ML", "price": 300},
+            {"name": "Испаритель SMOANT K-1 0.3om", "price": 300},
+            {"name": "Испаритель на Aegis B 0.2 om", "price": 300},
+        ]
+    },
+    {
+        "name": "Одноразки",
+        "items": [
+            {"name": "DUMMY VAPES 8000 ЗАТЯЖЕК", "price": 500,
+             "options": ["Stoppid strawberry", "Rainbow Rapper Skittles", "Wacky watermelon",
+                         "Alien Invasion", "Bad berry"]},
+            {"name": "РИК И МОРТИ 20000 затяжек 6%", "price": 1000,
+             "options": ["Лесные ягоды", "Черничный небулон", "Черника малина",
+                         "Холлс Левин", "Скитлс ренегад", "Малина ежевика", "Виноградный холлс"]},
+            {"name": "DOJO VAPORESSO 25000 5%", "price": 1000,
+             "options": ["Watermelon Ice", "Strawberry slam Dunk", "Hawaii Dream", "Tropic Bomb", "Blue Star"]},
+            {"name": "HUSKY 15000 5%", "price": 800,
+             "options": ["Tropic Dew", "Siberian Blck", "Animal Jam", "Wolfberry", "Fresher"]},
+            {"name": "GEEKBAR PULSE X 25000 6%", "price": 1000,
+             "options": ["Персик лед", "Малина гранат", "Клубника банан", "Черника лед", "Манго персик арбуз"]},
+            {"name": "SKE CRYSTALL 15000 6%", "price": 800,
+             "options": ["Кола", "Кокос ананас", "Малина черника", "Лимон лайм", "Манго"]},
+            {"name": "DUALL BAR 12000 5%", "price": 800,
+             "options": ["Малиновый Лимонад", "Лесные Ягоды", "Ледяная Малина", "Вишня Клубника"]},
+            {"name": "LOST MARY OS 5% 12000", "price": 900,
+             "options": ["Черника Лайм", "Клубника персик вишня", "Ледяная Ежевика", "Вишневая Кола", "Черника Малина Лимонад"]},
+            {"name": "Bubble Mon 6% 10000 (Южная Корея)", "price": 700,
+             "options": ["Блестящая малина", "Виноград", "Клубника", "Персик", "Ягодный микс"]},
+            {"name": "UDN BAR 5% 22000", "price": 800, "options": ["Виноград"]},
+            {"name": "VOZOL VISTA 20000", "price": 800, "options": ["Смешанные ягоды", "Персиковый лёд"]},
+        ]
+    },
+    {
+        "name": "Жидкости",
+        "items": [
+            {"name": "PODONKI VINTAGE 6%", "price": 400,
+             "options": ["Смородиновый лимонад", "Брусничный морс", "Ежевичный лимонад", "Земляничный мусс"]},
+            {"name": "PODONKI PODGON 5%", "price": 400,
+             "options": ["Виноград холлс", "Малина гранат", "Малиновый лимонад", "Жвачка черника мята"]},
+            {"name": "ГРЕХ 6%", "price": 400,
+             "options": ["Малиновые червячки", "Клубничное печенье"]},
+            {"name": "RICK AND MORTY BAD TRIP 6%", "price": 400,
+             "options": ["Blueberries raspberries", "Strawberry cherry", "Pomegranate currant",
+                         "Garden berries", "Blubbery mint", "Blueberries Blackerries"]},
+            {"name": "Анархия 7%", "price": 400, "options": ["Клубника со сливками"]},
+            {"name": "Самоубийца 8%", "price": 500,
+             "options": ["Холодный малиновый лимонад", "Клубника", "Малина"]},
+            {"name": "HARD BLOOD SALT 6%", "price": 400,
+             "options": ["Сочная малина", "Виноград черника", "Черная смородина", "Тропический микс"]},
+            {"name": "XYLINET 7%", "price": 400, "options": ["Яблочное проникновение"]},
+            {"name": "Xylinet Cold 7%", "price": 400, "options": ["Bears dominant"]},
+        ]
+    },
+    {
+        "name": "Снюсы и пластинки",
+        "items": [
+            {"name": "MAD ПЛАСТИНКИ 3/4 Hard", "price": 400,
+             "options": ["Blacberry mint", "Berry ice", "Cherry mint"]},
+            {"name": "KASTA DOTA 2 120MG", "price": 400,
+             "options": ["PUDGE", "MONKEY KING", "DAZZLE", "INVOKER", "WRAITH KING"]},
+            {"name": "KASTA COVID 228 MG", "price": 500,
+             "options": ["Грейпфруктовая Вакцинация", "Фишташковый Спутник", "Яблочный сок"]},
+        ]
+    }
+]
+
+# -------------------------------
+# Хранилище корзин и заказов
+# -------------------------------
+carts = {}
+orders = {}  # {order_id: {"user_id":..., "items":..., "slot":..., "status": "new"}}
+
+def get_cart(user_id):
+    return carts.setdefault(user_id, [])
+
+def add_to_cart(user_id, item):
+    carts.setdefault(user_id, []).append(item)
+
+def clear_cart(user_id):
+    carts[user_id] = []
+
+def format_cart(user_id):
+    cart = get_cart(user_id)
+    if not cart:
+        return "Ваша корзина пуста."
+    text = "🛒 Ваша корзина:\n\n"
+    total = 0
+    for i, item in enumerate(cart, start=1):
+        line = f"{i}. {item['name']} - {item['price']}₽"
+        if "option" in item:
+            line += f" ({item['option']})"
+        text += line + "\n"
+        total += item["price"]
+    text += f"\n💰 Итого: {total}₽"
+    return text
+
+# -------------------------------
+# Слоты времени (Москва)
+# -------------------------------
+MSK = pytz.timezone("Europe/Moscow")
+
+def generate_time_slots():
+    slots = []
+    start_time = datetime.strptime("10:00", "%H:%M")
+    end_time = datetime.strptime("22:00", "%H:%M")
+    while start_time <= end_time:
+        slots.append(start_time.strftime("%H:%M"))
+        start_time += timedelta(minutes=30)
+    return slots
+
+time_slots = generate_time_slots()
+booked_slots = set()
+
+async def reset_slots_daily():
+    while True:
+        now = datetime.now(MSK)
+        tomorrow = (now + timedelta(days=1)).replace(hour=0, minute=0, second=5, microsecond=0)
+        wait_seconds = (tomorrow - now).total_seconds()
+        await asyncio.sleep(wait_seconds)
+        booked_slots.clear()
+        logging.info("Все слоты очищены (новый день)")
+
+# -------------------------------
+# Главное меню
+# -------------------------------
+main_kb = ReplyKeyboardMarkup(
+    keyboard=[
+        [KeyboardButton(text="Каталог")],
+        [KeyboardButton(text="Корзина"), KeyboardButton(text="Очистить корзину")],
+        [KeyboardButton(text="Оформить заказ")]
+    ],
+    resize_keyboard=True
+)
+
+# -------------------------------
+# Хэндлеры каталога и корзины
+# -------------------------------
+@dp.message(Command("start"))
+async def cmd_start(message: types.Message):
+    await message.answer("Привет! 👋 Выберите действие:", reply_markup=main_kb)
+
+@dp.message(F.text == "Каталог")
+async def show_catalog(message: types.Message):
+    kb = InlineKeyboardBuilder()
+    for i, category in enumerate(catalog):
+        kb.button(text=category["name"], callback_data=f"cat_{i}")
+    kb.adjust(1)
+    await message.answer("📂 Выберите категорию:", reply_markup=kb.as_markup())
+
+@dp.callback_query(F.data.startswith("cat_"))
+async def show_items(callback: types.CallbackQuery):
+    cat_id = int(callback.data.split("_")[1])
+    category = catalog[cat_id]
+    kb = InlineKeyboardBuilder()
+    for idx, item in enumerate(category["items"]):
+        kb.button(text=f"{item['name']} - {item['price']}₽", callback_data=f"item_{cat_id}_{idx}")
+    kb.button(text="⬅️ Назад", callback_data="back_catalog")
+    kb.adjust(1)
+    await callback.message.edit_text(f"📦 {category['name']}:", reply_markup=kb.as_markup())
+
+@dp.callback_query(F.data.startswith("item_"))
+async def choose_item(callback: types.CallbackQuery):
+    _, cat_id, idx = callback.data.split("_")
+    cat_id, idx = int(cat_id), int(idx)
+    item = catalog[cat_id]["items"][idx]
+    if "options" in item:
+        kb = InlineKeyboardBuilder()
+        for j, opt in enumerate(item["options"]):
+            kb.button(text=opt, callback_data=f"opt_{cat_id}_{idx}_{j}")
+        kb.button(text="⬅️ Назад", callback_data=f"cat_{cat_id}")
+        kb.adjust(1)
+        await callback.message.edit_text("Выберите вариант:", reply_markup=kb.as_markup())
+    else:
+        add_to_cart(callback.from_user.id, {"name": item["name"], "price": item["price"]})
+        await callback.answer("Добавлено в корзину ✅")
+
+@dp.callback_query(F.data.startswith("opt_"))
+async def add_with_option(callback: types.CallbackQuery):
+    _, cat_id, idx, opt_id = callback.data.split("_")
+    cat_id, idx, opt_id = int(cat_id), int(idx), int(opt_id)
+    item = catalog[cat_id]["items"][idx]
+    option = item["options"][opt_id]
+    add_to_cart(callback.from_user.id, {"name": item["name"], "price": item["price"], "option": option})
+    await callback.answer("Добавлено в корзину ✅")
+
+@dp.callback_query(F.data == "back_catalog")
+async def back_to_catalog(callback: types.CallbackQuery):
+    kb = InlineKeyboardBuilder()
+    for i, category in enumerate(catalog):
+        kb.button(text=category["name"], callback_data=f"cat_{i}")
+    kb.adjust(1)
+    await callback.message.edit_text("📂 Выберите категорию:", reply_markup=kb.as_markup())
+
+@dp.message(F.text == "Корзина")
+async def show_cart(message: types.Message):
+    await message.answer(format_cart(message.from_user.id))
+
+@dp.message(F.text == "Очистить корзину")
+async def clear_user_cart(message: types.Message):
+    clear_cart(message.from_user.id)
+    await message.answer("Корзина очищена 🗑️")
+
+# -------------------------------
+# Оформление заказа с выбором времени
+# -------------------------------
+@dp.message(F.text == "Оформить заказ")
+async def checkout(message: types.Message):
+    cart = get_cart(message.from_user.id)
+    if not cart:
+        await message.answer("Ваша корзина пуста ❌")
+        return
+    kb = InlineKeyboardBuilder()
+    for slot in time_slots:
+        if slot not in booked_slots:
+            kb.button(text=slot, callback_data=f"slot_{slot}")
+    kb.adjust(3)
+    await message.answer("⏰ Выберите время доставки:", reply_markup=kb.as_markup())
+
+@dp.callback_query(F.data.startswith("slot_"))
+async def choose_slot(callback: types.CallbackQuery):
+    slot = callback.data.split("_")[1]
+    user_id = callback.from_user.id
+    if slot in booked_slots:
+        await callback.answer("Это время уже занято ❌", show_alert=True)
+        return
+    booked_slots.add(slot)
+    order_id = len(orders) + 1
+    orders[order_id] = {
+        "user_id": user_id,
+        "items": get_cart(user_id),
+        "slot": slot,
+        "status": "new"
+    }
+    clear_cart(user_id)
+    await callback.message.edit_text(f"✅ Заказ оформлен! Время доставки: {slot}\nОжидайте подтверждения от администратора.")
+    # уведомление админу с кнопками
+    user = callback.from_user
+    text = f"Новый заказ #{order_id}\nПользователь: @{user.username if user.username else user.full_name}\nВремя: {slot}\nСтатус: новый\n\nСостав заказа:\n"
+    for i, item in enumerate(orders[order_id]["items"], start=1):
+        line = f"{i}. {item['name']} - {item['price']}₽"
+        if "option" in item:
+            line += f" ({item['option']})"
+        text += line + "\n"
+    kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="✅ Принять", callback_data=f"accept_{order_id}"), InlineKeyboardButton(text="❌ Отклонить", callback_data=f"reject_{order_id}")]
+    ])
+    await bot.send_message(ADMIN_ID, text, reply_markup=kb)
+
+# -------------------------------
+# Обработка действий админа
+# -------------------------------
+@dp.callback_query(F.data.startswith("accept_"))
+async def accept_order(callback: types.CallbackQuery):
+    order_id = int(callback.data.split("_")[1])
+    order = orders.get(order_id)
+    if not order or order["status"] != "new":
+        await callback.answer("Заказ уже обработан ❌", show_alert=True)
+        return
+    order["status"] = "accepted"
+    await callback.message.edit_text(f"Заказ #{order_id} принят ✅")
+    await bot.send_message(order["user_id"], f"Ваш заказ #{order_id} принят ✅")
+
+@dp.callback_query(F.data.startswith("reject_"))
+async def reject_order(callback: types.CallbackQuery):
+    order_id = int(callback.data.split("_")[1])
+    order = orders.get(order_id)
+    if not order or order["status"] != "new":
+        await callback.answer("Заказ уже обработан ❌", show_alert=True)
+        return
+    order["status"] = "rejected"
+    booked_slots.discard(order["slot"])
+    await callback.message.edit_text(f"Заказ #{order_id} отклонён ❌")
+    await bot.send_message(order["user_id"], f"Ваш заказ #{order_id} отклонён ❌")
+
+# -------------------------------
+# Новый хэндлер: просмотр всех заказов (только у меня)
+# -------------------------------
+@dp.message(Command("orders"))
+async def view_orders(message: types.Message):
+    if message.from_user.id != ADMIN_ID:
+        await message.answer("❌ У вас нет доступа к этой команде")
+        return
+
+    if not orders:
+        await message.answer("📭 Заказов пока нет")
+        return
+
+    text = "📋 Все заказы:\n\n"
+    for oid, o in orders.items():
+        user = await bot.get_chat(o["user_id"])
+        user_name = f"@{user.username}" if user.username else user.full_name
+        text += f"🔹 Заказ #{oid}\n"
+        text += f"👤 Пользователь: {user_name} (ID: {o['user_id']})\n"
+        text += f"⏰ Время доставки: {o['slot']}\n"
+        text += f"📌 Статус: {o['status']}\n"
+        text += "📦 Состав:\n"
+        for i, item in enumerate(o["items"], start=1):
+            line = f"  {i}. {item['name']} - {item['price']}₽"
+            if "option" in item:
+                line += f" ({item['option']})"
+            text += line + "\n"
+        text += "\n"
+    await message.answer(text)
+
+# -------------------------------
+# Запуск
+# -------------------------------
+async def main():
+    asyncio.create_task(reset_slots_daily())
+    await dp.start_polling(bot)
+
+if __name__ == "__main__":
+    asyncio.run(main())

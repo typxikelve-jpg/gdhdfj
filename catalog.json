@@ -1,0 +1,308 @@
+[
+  {
+    "name": "Поды",
+    "items": [
+      {
+        "name": "BRUSKO MICOIL",
+        "price": 500
+      },
+      {
+        "name": "CHARON BABY mystery box",
+        "price": 1000
+      },
+      {
+        "name": "XROS 5",
+        "price": 2300,
+        "options": [
+          "Белый",
+          "Чёрный"
+        ]
+      },
+      {
+        "name": "XROS 5 MINI",
+        "price": 2000,
+        "options": [
+          "Flowing Blue",
+          "Black 2",
+          "Розовый",
+          "Flowing pink"
+        ]
+      },
+      {
+        "name": "PASITO 2 NEW COLOURS",
+        "price": 2700,
+        "options": [
+          "Marble",
+          "Leanter"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Испарители / АКБ",
+    "items": [
+      {
+        "name": "Испаритель b0.3 AEGIS 30-38w",
+        "price": 300
+      },
+      {
+        "name": "Картриджи XROS 0.6 Ом 3 ML",
+        "price": 300
+      },
+      {
+        "name": "Испаритель SMOANT K-1 0.3om",
+        "price": 300
+      },
+      {
+        "name": "Испаритель на Aegis B 0.2 om",
+        "price": 300
+      }
+    ]
+  },
+  {
+    "name": "Одноразки",
+    "items": [
+      {
+        "name": "DUMMY VAPES 8000 ЗАТЯЖЕК",
+        "price": 500,
+        "options": [
+          "Stoppid strawberry",
+          "Rainbow Rapper Skittles",
+          "Wacky watermelon",
+          "Alien Invasion",
+          "Bad berry"
+        ]
+      },
+      {
+        "name": "РИК И МОРТИ 20000 затяжек 6%",
+        "price": 1000,
+        "options": [
+          "Лесные ягоды",
+          "Черничный небулон",
+          "Черника малина",
+          "Холлс Левин",
+          "Скитлс ренегад",
+          "Малина ежевика",
+          "Виноградный холлс"
+        ]
+      },
+      {
+        "name": "DOJO VAPORESSO 25000 5%",
+        "price": 1000,
+        "options": [
+          "Watermelon Ice",
+          "Strawberry slam Dunk",
+          "Hawaii Dream",
+          "Tropic Bomb",
+          "Blue Star"
+        ]
+      },
+      {
+        "name": "HUSKY 15000 5%",
+        "price": 800,
+        "options": [
+          "Tropic Dew",
+          "Siberian Blck",
+          "Animal Jam",
+          "Wolfberry",
+          "Fresher"
+        ]
+      },
+      {
+        "name": "GEEKBAR PULSE X 25000 6%",
+        "price": 1000,
+        "options": [
+          "Персик лед",
+          "Малина гранат",
+          "Клубника банан",
+          "Черника лед",
+          "Манго персик арбуз"
+        ]
+      },
+      {
+        "name": "SKE CRYSTALL 15000 6%",
+        "price": 800,
+        "options": [
+          "Кола",
+          "Кокос ананас",
+          "Малина черника",
+          "Лимон лайм",
+          "Манго"
+        ]
+      },
+      {
+        "name": "DUALL BAR 12000 5%",
+        "price": 800,
+        "options": [
+          "Малиновый Лимонад",
+          "Лесные Ягоды",
+          "Ледяная Малина",
+          "Вишня Клубника"
+        ]
+      },
+      {
+        "name": "LOST MARY OS 5% 12000",
+        "price": 900,
+        "options": [
+          "Черника Лайм",
+          "Клубника персик вишня",
+          "Ледяная Ежевика",
+          "Вишневая Кола",
+          "Черника Малина Лимонад"
+        ]
+      },
+      {
+        "name": "UDN BAR 5% 22000",
+        "price": 800,
+        "options": [
+          "Виноград"
+        ]
+      },
+      {
+        "name": "VOZOL VISTA 20000",
+        "price": 800,
+        "options": [
+          "Смешанные ягоды",
+          "Персиковый лёд"
+        ]
+      },
+      {
+        "name": "Bubble Mon 6% 10000 Затяжек (одноразка с Южной Кореи)- 700₽",
+        "price": 700
+      }
+    ]
+  },
+  {
+    "name": "Жидкости",
+    "items": [
+      {
+        "name": "PODONKI VINTAGE 6%",
+        "price": 400,
+        "options": [
+          "Смородиновый лимонад",
+          "Брусничный морс",
+          "Ежевичный лимонад",
+          "Земляничный мусс"
+        ]
+      },
+      {
+        "name": "PODONKI PODGON 5%",
+        "price": 400,
+        "options": [
+          "Виноград холлс",
+          "Малина гранат",
+          "Малиновый лимонад",
+          "Жвачка черника мята"
+        ]
+      },
+      {
+        "name": "ГРЕХ 6%",
+        "price": 400,
+        "options": [
+          "Малиновые червячки",
+          "Клубничное печенье"
+        ]
+      },
+      {
+        "name": "RICK AND MORTY BAD TRIP 6%",
+        "price": 400,
+        "options": [
+          "Blueberries raspberries",
+          "Strawberry cherry",
+          "Pomegranate currant",
+          "Garden berries",
+          "Blubbery mint",
+          "Blueberries Blackerries"
+        ]
+      },
+      {
+        "name": "Анархия 7%",
+        "price": 400,
+        "options": [
+          "Клубника со сливками"
+        ]
+      },
+      {
+        "name": "Самоубийца 8%",
+        "price": 500,
+        "options": [
+          "Холодный малиновый лимонад",
+          "Клубника",
+          "Малина"
+        ]
+      },
+      {
+        "name": "HARD BLOOD SALT 6%",
+        "price": 400,
+        "options": [
+          "Сочная малина",
+          "Виноград черника",
+          "Черная смородина",
+          "Тропический микс"
+        ]
+      },
+      {
+        "name": "XYLINET 7%",
+        "price": 400,
+        "options": [
+          "Яблочное проникновение"
+        ]
+      },
+      {
+        "name": "Xylinet Cold 7%",
+        "price": 400,
+        "options": [
+          "Bears dominant"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Снюсы и пластинки",
+    "items": [
+      {
+        "name": "MAD ПЛАСТИНКИ 3/4 Hard",
+        "price": 400,
+        "options": [
+          "Blacberry mint",
+          "Berry ice",
+          "Cherry mint"
+        ]
+      },
+      {
+        "name": "KASTA DOTA 2 120MG",
+        "price": 400,
+        "options": [
+          "PUDGE",
+          "MONKEY KING",
+          "DAZZLE",
+          "INVOKER",
+          "WRAITH KING"
+        ]
+      },
+      {
+        "name": "KASTA COVID 228 MG",
+        "price": 500,
+        "options": [
+          "Грейпфруктовая Вакцинация",
+          "Фишташковый Спутник",
+          "Яблочный сок"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "жоские дудки",
+    "items": [
+      {
+        "name": "жоская ашки для раскумара",
+        "price": 1123,
+        "options": [
+          "ВАРЕНЬЕ",
+          "КОЛА",
+          "ЖВАЧКА"
+        ]
+      }
+    ]
+  }
+]
